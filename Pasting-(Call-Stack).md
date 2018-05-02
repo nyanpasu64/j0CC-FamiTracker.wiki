@@ -7,11 +7,15 @@
 - CPatternAction::Redo
 - CPatternEditor.Paste(pClipData, m_iPastePos)
 
+Pasting accesses CFamiTrackerView::m_iPastePos .
+
 ## Drag and drop
 
 - CPatternAction::SetDragAndDrop
     - PASTE_DRAG
-- then
+
+then
+
 - CFamiTrackerView::OnMouseMove
 - CPatternEditor::OnMouseMove
 - CPatternEditor::ContinueMouseSelection
@@ -25,7 +29,3 @@
 - CPatternAction::Redo
 - CPatternEditor::DragPaste
 - CPatternEditor::Paste(pClipData, PASTE_DRAG)
-
-## Dunno
-
-CFamiTrackerView::m_iPastePos
