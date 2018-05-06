@@ -26,6 +26,7 @@ then
     - COleDropTarget::OnDrop
 - CFamiTrackerView::OnDrop
     - *Why is CFamiTrackerView::m_iClipboard reused for drag-drop, but drag-drop doesn't overwrite clipboard?*
+        - Renamed to mClipboardFormat.
 - CPatternEditor::PerformDrop
 - CMainFrame::AddAction
 - CPatternAction::Redo
