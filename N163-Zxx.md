@@ -46,9 +46,30 @@ CChannelHandler::PlayNote(stChanNote NoteData) Line 278
 	CSeqInstHandlerN163::LoadInstrument(std::shared_ptr<CInstrument> pInst) Line 46
 ```
 
-<!-- CSoundDriver::Tick() Line 166
-CSoundDriver::UpdateChannels() Line 234
-CSoundDriver::ForeachTrack(CSoundDriver::UpdateChannels::__l2::void <lambda>(CChannelHandler &, CTrackerChannel &, stChannelID) f) Line 98
-CSoundDriver::UpdateChannels::__l2::<lambda>(CChannelHandler & Chan, CTrackerChannel & TrackerChan, stChannelID ID) Line 247
-CChannelHandler::PlayNote(stChanNote NoteData) Line 278 -->
+HertzDevil da6767c:
+```
+CSoundGen::BeginPlayer(std::unique_ptr<CPlayerCursor,std::default_delete<CPlayerCursor> > Pos) Line 610                                                                                                   
+CSoundGen::ApplyGlobalState() Line 624                                                                                                                                                                    
+CSoundDriver::LoadSoundState(const CSongState & state) Line 200                                                                                                                                           
+CSoundDriver::ForeachTrack<void <lambda>(CChannelHandler &, CTrackerChannel &, chan_id_t) >(CSoundDriver::LoadSoundState::__l2::void <lambda>(CChannelHandler &, CTrackerChannel &, chan_id_t) f) Line 111
+CSoundDriver::LoadSoundState::__l2::<lambda>(CChannelHandler & ch, CTrackerChannel & tr, chan_id_t id) Line 198                                                                                           
+	CChannelHandler::ApplyChannelState(const stChannelState & State) Line 209                                                                                                                                 
+	CChannelHandlerN163::HandleInstrument(bool Trigger, bool NewInstrument) Line 100                                                                                                                          
+	CChannelHandler::HandleInstrument(bool Trigger, bool NewInstrument) Line 448                                                                                                                              
+	CSeqInstHandlerN163::LoadInstrument(std::shared_ptr<CInstrument> pInst) Line 46                                                                                                                           
 
+	CChannelHandler::ApplyChannelState(const stChannelState & State) Line 214                                                                                                                                 
+	CChannelHandlerN163::HandleEffect(effect_t EffNum, unsigned char EffParam) Line 85                                                                                                                        
+
+CSoundDriver::Tick() Line 211                                                                                                                                                                             
+CSoundDriver::UpdateChannels() Line 298                                                                                                                                                                   
+CSoundDriver::ForeachTrack<void <lambda>(CChannelHandler &, CTrackerChannel &, chan_id_t) >(CSoundDriver::UpdateChannels::__l2::void <lambda>(CChannelHandler &, CTrackerChannel &, chan_id_t) f) Line 111
+CSoundDriver::UpdateChannels::__l2::<lambda>(CChannelHandler & Chan, CTrackerChannel & TrackerChan, chan_id_t ID) Line 288                                                                                
+CChannelHandler::PlayNote(stChanNote NoteData) Line 281                                                                                                                                                   
+CChannelHandler::HandleNoteData(stChanNote & NoteData) Line 366                                                                                                                                           
+CChannelHandlerN163::HandleEffect(effect_t EffNum, unsigned char EffParam) Line 85                                                                                                                        
+```
+
+Test Case: [n163-zxx-validation.zip](https://github.com/nyanpasu64/j0CC-FamiTracker/files/1978850/n163-zxx-validation.zip)
+
+The first 2 calls do not occur on `N163 Zxx Validation (Row 4).0cc` and the bug reappears.
