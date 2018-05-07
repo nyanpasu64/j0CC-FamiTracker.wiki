@@ -1,3 +1,4 @@
+## Overview of DPCM sample playback
 ```
 triggerSample() {
 	mTriggerSample = true	// play sample this frame.
@@ -36,4 +37,26 @@ Each frame: RefreshChannel():	// renders channel (pushes registers to 2a03)
 
 In the absence of queueSample(), mRetriggerCtr is cycled within [1..mRetriggerPeriod] by RefreshChannel().
 If a row-note plays on any non-Xxx row, mRetriggerCtr is reset to mRetriggerPeriod=0.
+```
+
+## queueSample queues a sample after mRetriggerPeriod frames
+
+```cpp
+void CDPCMChan::triggerSample() {
+	// Trigger sample.
+	mEnabled = true;
+	mTriggerSample = true;
+
+	// If mRetriggerPeriod != 0, this initializes retriggering. Otherwise reset mRetriggerCtr.
+	queueSample();
+}
+void CDPCMChan::queueSample() {
+	if (mRetriggerPeriod == 0) {
+		// Not retriggering, reset mRetriggerCtr.
+		mRetriggerCtr = 0;
+	} else {
+		// mRetriggerCtr gets decremented this frame, and reaches 0 in mRetriggerPeriod frames.
+		mRetriggerCtr = mRetriggerPeriod + 1;
+	}
+}
 ```
