@@ -28,3 +28,6 @@ All keys with associated characters trigger both OnKeyDown and OnChar. OnKeyDown
     - Effect names are expressed in ASCII, so EditEffNumberColumn aborts on non-alphanumeric `Keycode`s (which don't match ASCII).
 
 Lessons learned: std::variant is a pain to work with. https://github.com/solodon4/Mach7 supports pattern-matching, but only on boost::variant. I can't tell if it's a precompiler or a library.
+
+## Docs:
+- https://foonathan.net/blog/2016/10/19/strong-typedefs.html
