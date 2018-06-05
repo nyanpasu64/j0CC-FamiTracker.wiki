@@ -13,3 +13,5 @@
 ![CLion clcache](https://i.imgur.com/72M3PTz.png)
 
 Regular clcache may enter an infinite loop. I've patched it locally.
+
+clcache may cause invalid builds. https://github.com/frerich/clcache/issues/315
