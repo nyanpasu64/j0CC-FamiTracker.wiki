@@ -1,0 +1,1 @@
+http://www.obelisk.me.uk/6502/reference.html has better description of LDA flags than http://www.6502.org/tutorials/6502opcodes.html
