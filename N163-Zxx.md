@@ -8,7 +8,7 @@ The order CChannelHandler::HandleNoteData processes events on the same row: Effe
 
 hooray, circular dependencies.
 
-I may move Zxx into a new "handle effect after instrument" method, also handling 1xx and 2xx.
+~~I may move Zxx into a new "handle effect after instrument" method, also handling 1xx and 2xx.~~ I ended up removing Zxx bounds checking.
 
 **Test Case:** [n163-zxx-validation.zip](https://github.com/nyanpasu64/j0CC-FamiTracker/files/1978850/n163-zxx-validation.zip)
 
