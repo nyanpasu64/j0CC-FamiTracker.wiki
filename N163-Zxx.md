@@ -1,10 +1,17 @@
 ## Summary: CChannelHandler::HandleNoteData
 
-The order CChannelHandler::HandleNoteData processes events on the same row: Effect, Note, Instrument.
+The order CChannelHandler::HandleNoteData processes events on the same row:
+
+- Effect: `CChannelHandler::HandleEffect(name, param)`
+- Note: `CChannelHandler::HandleEmptyNote()`, `HandleCut()`, `HandleRelease()`, `HandleNote(note, octave)`
+- Instrument: `CChannelHandler::HandleInstrument(isTrigger, isNewInstr)`
+
+What order should events be processed?
 
 - 3xx on note row: effect before note
 - DPCM pitch: note before instr
-- N163 Zxx: instr before effect (not satisfied, causing Zxx to bounds-check based on the instrument used 1 row above)
+- ~~N163 Zxx bounds checking: instr before effect~~ (not satisfied, causing Zxx to bounds-check based on the instrument used 1 row above)
+    - I have removed this dependency by removing Zxx bounds checking.
 
 hooray, circular dependencies.
 
