@@ -1,6 +1,6 @@
 ## Summary: CChannelHandler::HandleNoteData
 
-The order CChannelHandler::HandleNoteData processes events on the same row:
+The order CChannelHandler::HandleNoteData processes events on the same row (https://github.com/nyanpasu64/j0CC-FamiTracker/wiki/Effects):
 
 - Effect: `CChannelHandler::HandleEffect(name, param)`
 - Note: `CChannelHandler::HandleEmptyNote()`, `HandleCut()`, `HandleRelease()`, `HandleNote(note, octave)`
