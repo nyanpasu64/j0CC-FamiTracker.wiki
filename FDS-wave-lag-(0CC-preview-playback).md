@@ -35,7 +35,9 @@ void CChannelHandlerFDS::FillWaveRAM(const char *pBuffer)
 void CChannelHandler::AddCycles(int count)
 void CSoundGen::AddCycles(int Count)
 ```
+
 BUG: FillWaveRAM is not called within CSoundGen::UpdateAPU()!
+
 m_iConsumedCycles == 313370
 
 ```cpp
