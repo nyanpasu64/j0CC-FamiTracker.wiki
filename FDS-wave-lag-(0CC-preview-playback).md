@@ -7,13 +7,17 @@ pulse1 and "all but pulse1" are both 16,975,916 bytes
 
 ## FDS bug
 
+Not FDS:
+
 - Allusion World (VRC7) is identical, if you remove VRC7.
 - Eirin is identical, if you remove n163+vrc6+5B.
 - Lord of the Rings MMC5 Covers is identical.
 
+FDS:
+
 - ddc little princess is shorter, if you remove FDS.
 - 0CC runs at a consistent 28.9Hz, if switching FDS instruments once per frame.
-- NSF runs at a consistent 30Hz
+- NSF runs at a consistent 30Hz.
 
 ---------
 
