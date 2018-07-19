@@ -26,7 +26,7 @@ void CSoundGen::UpdateAPU() manages the number of frames to delay.
 
 ```cpp
 CSoundGen::OnIdle
-...
+... calls ...
 void CChannelHandler::HandleNoteData(stChanNote *pNoteData, int EffColumns)
 bool CChannelHandler::HandleInstrument(bool Trigger, bool NewInstrument)
 void CSeqInstHandlerFDS::LoadInstrument(std::shared_ptr<CInstrument> pInst) etc...
@@ -34,9 +34,9 @@ void CSeqInstHandlerFDS::UpdateTables(const CInstrumentFDS *pInst)
 void CChannelHandlerFDS::FillWaveRAM(const char *pBuffer)
 void CChannelHandler::AddCycles(int count)
 void CSoundGen::AddCycles(int Count)
-	BUG: not called within CSoundGen::UpdateAPU()!
-	m_iConsumedCycles == 0xDEADBEEF
 ```
+BUG: FillWaveRAM is not called within CSoundGen::UpdateAPU()!
+m_iConsumedCycles == 0xDEADBEEF
 
 ```cpp
 void CSoundGen::UpdateAPU() {
