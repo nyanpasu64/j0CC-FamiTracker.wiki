@@ -12,7 +12,7 @@ pulse1 and "all but pulse1" are both 16,975,916 bytes
 - Lord of the Rings MMC5 Covers is identical.
 
 - ddc little princess is shorter, if you remove FDS.
-- 0CC runs at a consistent 28.9Hz
+- 0CC runs at a consistent 28.9Hz, if switching FDS instruments once per frame.
 - NSF runs at a consistent 30Hz
 
 ---------
@@ -36,7 +36,7 @@ void CChannelHandler::AddCycles(int count)
 void CSoundGen::AddCycles(int Count)
 ```
 
-BUG: FillWaveRAM is not called within CSoundGen::UpdateAPU()!
+BUG: FillWaveRAM is called from outside CSoundGen::UpdateAPU()!
 
 m_iConsumedCycles == 313370
 
