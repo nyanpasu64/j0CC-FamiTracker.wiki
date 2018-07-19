@@ -24,7 +24,7 @@ void CSoundGen::UpdateAPU() manages the number of frames to delay.
 - It assumes each channel takes 150-250 cycles.
 - And it skips the delay if it's approaching vblank.
 
-```
+```cpp
 CSoundGen::OnIdle
 ...
 void CChannelHandler::HandleNoteData(stChanNote *pNoteData, int EffColumns)
@@ -38,7 +38,7 @@ void CSoundGen::AddCycles(int Count)
 	m_iConsumedCycles == 0xDEADBEEF
 ```
 
-```
+```cpp
 void CSoundGen::UpdateAPU() {
 	m_iConsumedCycles = 0;		****
 	for i:
@@ -55,7 +55,7 @@ void CSoundGen::UpdateAPU() {
 	m_iConsumedCycles = 313370
 ```
 
-```
+```cpp
 void CSoundGen::AddCycles(int Count)
 	m_iConsumedCycles += Count;	****
 	m_pAPU->AddTime(Count);
